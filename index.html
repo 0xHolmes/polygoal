@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polygoal — Polymarket for football</title>
+  <meta name="description" content="The football fan's terminal for Polymarket. Live odds, match-grouped markets, zero fees." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #0A0A0B;
+      --surface: #131316;
+      --surface-2: #1A1A1F;
+      --border: #26262C;
+      --foreground: #FAFAFA;
+      --muted: #8A8A92;
+      --brand: #00C853;
+      --brand-hover: #00B248;
+    }
+    body { background: var(--background); color: var(--foreground); font-family: 'Geist', system-ui, sans-serif; }
+    .font-mono { font-family: 'Geist Mono', monospace; }
+    .text-brand { color: var(--brand); }
+    .bg-brand { background-color: var(--brand); }
+    .bg-brand:hover { background-color: var(--brand-hover); }
+    .text-muted { color: var(--muted); }
+    .bg-surface { background-color: var(--surface); }
+    .border-custom { border-color: var(--border); }
+    .text-background { color: var(--background); }
+    .tracking-tightest { letter-spacing: -0.03em; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 h-14 border-b border-custom backdrop-blur-md" style="background: rgba(10,10,11,0.8);">
+    <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
+      <a href="/" class="font-bold text-brand text-lg tracking-tight">Polygoal</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="#world-cup" class="hover:text-white transition-colors">World Cup</a>
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="https://x.com/polygoal" target="_blank" class="hover:text-white transition-colors">X</a>
+      </nav>
+      <a href="https://polymarket.com/sports/fifa-world-cup/games" target="_blank" class="rounded-md bg-brand px-4 py-2 text-sm font-medium text-background transition-colors">
+        Trade on Polymarket
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- HERO -->
+    <section class="mx-auto max-w-6xl px-6 pt-24 pb-16 md:pt-32 md:pb-24">
+      <div class="text-xs font-mono uppercase tracking-widest text-muted mb-6">
+        Polymarket Builder · World Cup 2026
+      </div>
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tightest leading-[1.02]">
+        Polymarket.<br />For football.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg md:text-xl text-muted leading-relaxed">
+        The football fan's terminal for prediction markets. Match-grouped odds, live during the game, one-click trading. Zero platform fees.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#world-cup" class="inline-flex items-center gap-2 rounded-md bg-brand px-6 h-12 text-sm font-medium text-background transition-colors">
+          See World Cup markets →
+        </a>
+        <a href="#features" class="inline-flex items-center gap-2 rounded-md border border-custom px-6 h-12 text-sm font-medium transition-colors hover:bg-surface" style="line-height: 3rem;">
+          How it works
+        </a>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="border-y border-custom" style="background: rgba(19,19,22,0.3);">
+      <div class="mx-auto max-w-6xl px-6 py-8 grid grid-cols-3 gap-4">
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-mono">104</div>
+          <div class="text-xs text-muted mt-1">World Cup matches</div>
+        </div>
+        <div class="text-center border-x border-custom">
+          <div class="text-2xl md:text-3xl font-mono">$2B+</div>
+          <div class="text-xs text-muted mt-1">Polymarket liquidity</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-mono">0%</div>
+          <div class="text-xs text-muted mt-1">Platform fees</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="mx-auto max-w-6xl px-6 py-24">
+      <h2 class="text-3xl md:text-4xl font-semibold tracking-tightest mb-12">Built for football traders</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="border border-custom rounded-lg p-8 bg-surface">
+          <div class="text-brand text-2xl mb-4">⚽</div>
+          <h3 class="text-xl font-semibold mb-2">Match-centric</h3>
+          <p class="text-sm text-muted leading-relaxed">Argentina vs Brazil has 8 markets. We group them under the match — winner, total goals, BTTS, scorers — so you trade the way you watch.</p>
+        </div>
+        <div class="border border-custom rounded-lg p-8 bg-surface">
+          <div class="text-brand text-2xl mb-4">📊</div>
+          <h3 class="text-xl font-semibold mb-2">Live during matches</h3>
+          <p class="text-sm text-muted leading-relaxed">Watch odds shift in real-time as the game plays. Score overlay, momentum indicators, instant trades.</p>
+        </div>
+        <div class="border border-custom rounded-lg p-8 bg-surface">
+          <div class="text-brand text-2xl mb-4">⚡</div>
+          <h3 class="text-xl font-semibold mb-2">Polymarket-native</h3>
+          <p class="text-sm text-muted leading-relaxed">Non-custodial. Your funds stay in your wallet. Powered by Polymarket's prediction markets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD CUP SECTION (data fetched on next step) -->
+    <section id="world-cup" class="mx-auto max-w-6xl px-6 py-24 border-t border-custom">
+      <h2 class="text-3xl md:text-4xl font-semibold tracking-tightest mb-4">World Cup 2026</h2>
+      <p class="text-muted mb-12">Live markets from Polymarket. Coming in the next step.</p>
+      <div class="border border-custom rounded-lg p-12 bg-surface text-center">
+        <div class="text-muted">Match data will load here</div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="mx-auto max-w-3xl px-6 py-24 text-center">
+      <h2 class="text-3xl md:text-5xl font-semibold tracking-tightest">Ready for kickoff?</h2>
+      <p class="mt-4 text-lg text-muted">World Cup 2026 starts June 11. Get there first.</p>
+      <div class="mt-10">
+        <a href="https://polymarket.com/sports/fifa-world-cup/games" target="_blank" class="inline-flex items-center gap-2 rounded-md bg-brand px-8 h-14 text-base font-medium text-background transition-colors" style="line-height: 3.5rem;">
+          Open Polymarket World Cup →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-custom mt-24">
+    <div class="mx-auto max-w-7xl px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="font-bold text-brand text-lg tracking-tight">Polygoal</div>
+          <p class="mt-2 text-sm text-muted max-w-xs">Polymarket. For football. Not affiliated with FIFA or Polymarket.</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted">Product</div>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a href="#world-cup" class="hover:text-brand transition-colors">World Cup</a></li>
+            <li><a href="#features" class="hover:text-brand transition-colors">Features</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted">Community</div>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a href="https://x.com/polygoal" target="_blank" class="hover:text-brand transition-colors">X (@polygoal)</a></li>
+            <li><a href="https://polymarket.com" target="_blank" class="hover:text-brand transition-colors">Polymarket</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-custom text-xs text-muted">
+        © 2026 Polygoal · Built on Polymarket
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
