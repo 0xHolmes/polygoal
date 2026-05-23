@@ -30,11 +30,13 @@
     .border-custom { border-color: var(--border); }
     .text-background { color: var(--background); }
     .tracking-tightest { letter-spacing: -0.03em; }
+    .match-card:hover { border-color: rgba(255,255,255,0.3); }
+    .skeleton { background: linear-gradient(90deg, var(--surface), var(--surface-2), var(--surface)); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- NAV -->
   <header class="sticky top-0 z-50 h-14 border-b border-custom backdrop-blur-md" style="background: rgba(10,10,11,0.8);">
     <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
       <a href="/" class="font-bold text-brand text-lg tracking-tight">Polygoal</a>
@@ -51,46 +53,24 @@
 
   <main class="flex-1">
 
-    <!-- HERO -->
     <section class="mx-auto max-w-6xl px-6 pt-24 pb-16 md:pt-32 md:pb-24">
-      <div class="text-xs font-mono uppercase tracking-widest text-muted mb-6">
-        Polymarket Builder · World Cup 2026
-      </div>
-      <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tightest leading-[1.02]">
-        Polymarket.<br />For football.
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg md:text-xl text-muted leading-relaxed">
-        The football fan's terminal for prediction markets. Match-grouped odds, live during the game, one-click trading. Zero platform fees.
-      </p>
+      <div class="text-xs font-mono uppercase tracking-widest text-muted mb-6">Polymarket Builder · World Cup 2026</div>
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tightest leading-[1.02]">Polymarket.<br />For football.</h1>
+      <p class="mt-6 max-w-2xl text-lg md:text-xl text-muted leading-relaxed">The football fan's terminal for prediction markets. Match-grouped odds, live during the game, one-click trading. Zero platform fees.</p>
       <div class="mt-10 flex flex-wrap gap-3">
-        <a href="#world-cup" class="inline-flex items-center gap-2 rounded-md bg-brand px-6 h-12 text-sm font-medium text-background transition-colors">
-          See World Cup markets →
-        </a>
-        <a href="#features" class="inline-flex items-center gap-2 rounded-md border border-custom px-6 h-12 text-sm font-medium transition-colors hover:bg-surface" style="line-height: 3rem;">
-          How it works
-        </a>
+        <a href="#world-cup" class="inline-flex items-center gap-2 rounded-md bg-brand px-6 h-12 text-sm font-medium text-background transition-colors" style="line-height: 3rem;">See World Cup markets →</a>
+        <a href="#features" class="inline-flex items-center gap-2 rounded-md border border-custom px-6 h-12 text-sm font-medium transition-colors hover:bg-surface" style="line-height: 3rem;">How it works</a>
       </div>
     </section>
 
-    <!-- STATS -->
     <section class="border-y border-custom" style="background: rgba(19,19,22,0.3);">
       <div class="mx-auto max-w-6xl px-6 py-8 grid grid-cols-3 gap-4">
-        <div class="text-center">
-          <div class="text-2xl md:text-3xl font-mono">104</div>
-          <div class="text-xs text-muted mt-1">World Cup matches</div>
-        </div>
-        <div class="text-center border-x border-custom">
-          <div class="text-2xl md:text-3xl font-mono">$2B+</div>
-          <div class="text-xs text-muted mt-1">Polymarket liquidity</div>
-        </div>
-        <div class="text-center">
-          <div class="text-2xl md:text-3xl font-mono">0%</div>
-          <div class="text-xs text-muted mt-1">Platform fees</div>
-        </div>
+        <div class="text-center"><div class="text-2xl md:text-3xl font-mono">104</div><div class="text-xs text-muted mt-1">World Cup matches</div></div>
+        <div class="text-center border-x border-custom"><div class="text-2xl md:text-3xl font-mono">$2B+</div><div class="text-xs text-muted mt-1">Polymarket liquidity</div></div>
+        <div class="text-center"><div class="text-2xl md:text-3xl font-mono">0%</div><div class="text-xs text-muted mt-1">Platform fees</div></div>
       </div>
     </section>
 
-    <!-- FEATURES -->
     <section id="features" class="mx-auto max-w-6xl px-6 py-24">
       <h2 class="text-3xl md:text-4xl font-semibold tracking-tightest mb-12">Built for football traders</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -112,29 +92,26 @@
       </div>
     </section>
 
-    <!-- WORLD CUP SECTION (data fetched on next step) -->
     <section id="world-cup" class="mx-auto max-w-6xl px-6 py-24 border-t border-custom">
       <h2 class="text-3xl md:text-4xl font-semibold tracking-tightest mb-4">World Cup 2026</h2>
-      <p class="text-muted mb-12">Live markets from Polymarket. Coming in the next step.</p>
-      <div class="border border-custom rounded-lg p-12 bg-surface text-center">
-        <div class="text-muted">Match data will load here</div>
+      <p class="text-muted mb-12">Live markets from Polymarket. Click any match to trade.</p>
+      <div id="matches" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="skeleton border border-custom rounded-lg p-8 h-44"></div>
+        <div class="skeleton border border-custom rounded-lg p-8 h-44"></div>
+        <div class="skeleton border border-custom rounded-lg p-8 h-44"></div>
       </div>
     </section>
 
-    <!-- FINAL CTA -->
     <section class="mx-auto max-w-3xl px-6 py-24 text-center">
       <h2 class="text-3xl md:text-5xl font-semibold tracking-tightest">Ready for kickoff?</h2>
       <p class="mt-4 text-lg text-muted">World Cup 2026 starts June 11. Get there first.</p>
       <div class="mt-10">
-        <a href="https://polymarket.com/sports/fifa-world-cup/games" target="_blank" class="inline-flex items-center gap-2 rounded-md bg-brand px-8 h-14 text-base font-medium text-background transition-colors" style="line-height: 3.5rem;">
-          Open Polymarket World Cup →
-        </a>
+        <a href="https://polymarket.com/sports/fifa-world-cup/games" target="_blank" class="inline-flex items-center gap-2 rounded-md bg-brand px-8 h-14 text-base font-medium text-background transition-colors" style="line-height: 3.5rem;">Open Polymarket World Cup →</a>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="border-t border-custom mt-24">
     <div class="mx-auto max-w-7xl px-6 py-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -157,11 +134,72 @@
           </ul>
         </div>
       </div>
-      <div class="mt-12 pt-6 border-t border-custom text-xs text-muted">
-        © 2026 Polygoal · Built on Polymarket
-      </div>
+      <div class="mt-12 pt-6 border-t border-custom text-xs text-muted">© 2026 Polygoal · Built on Polymarket</div>
     </div>
   </footer>
+
+  <script>
+    async function loadMatches() {
+      const container = document.getElementById('matches');
+      try {
+        const res = await fetch('https://gamma-api.polymarket.com/events?tag_slug=fifa-world-cup&active=true&closed=false&limit=24&order=startDate&ascending=true');
+        const events = await res.json();
+
+        if (!Array.isArray(events) || events.length === 0) {
+          container.innerHTML = '<div class="col-span-full text-center text-muted py-12">No live World Cup markets on Polymarket yet. Markets typically go live closer to kickoff.</div>';
+          return;
+        }
+
+        container.innerHTML = events.map(event => {
+          const m = event.title.match(/(.+?)\s+vs\.?\s+(.+?)(?:\s+-|\s*$)/i);
+          const team1 = m ? m[1].trim() : event.title;
+          const team2 = m ? m[2].trim() : '';
+          const winnerMarket = (event.markets || []).find(mk => {
+            try { return JSON.parse(mk.outcomes).length === 3; } catch { return false; }
+          }) || event.markets?.[0];
+          let t1 = 0, draw = 0, t2 = 0;
+          if (winnerMarket) {
+            try {
+              const prices = JSON.parse(winnerMarket.outcomePrices);
+              t1 = Math.round(parseFloat(prices[0] || 0) * 100);
+              if (prices.length === 3) {
+                draw = Math.round(parseFloat(prices[1]) * 100);
+                t2 = Math.round(parseFloat(prices[2]) * 100);
+              } else {
+                t2 = Math.round(parseFloat(prices[1] || 0) * 100);
+              }
+            } catch {}
+          }
+          const date = new Date(event.startDate);
+          const dateStr = date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: false });
+          const abbr = s => s.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,3) || s.slice(0,3).toUpperCase();
+          return `
+            <a href="https://polymarket.com/event/${event.slug}" target="_blank" class="match-card block border border-custom rounded-lg p-6 bg-surface transition-colors">
+              <div class="flex justify-between items-center mb-4 text-xs text-muted">
+                <span class="font-mono">${dateStr}</span>
+                <span class="font-mono">${event.markets?.length || 0} markets</span>
+              </div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-semibold text-lg">${team1}</span>
+                <span class="text-muted text-xs mx-2">vs</span>
+                <span class="font-semibold text-lg text-right">${team2}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-sm font-mono">
+                <div class="border border-custom rounded p-2 flex flex-col"><span class="text-muted text-xs">${abbr(team1)}</span><span class="text-brand font-semibold">${t1}%</span></div>
+                <div class="border border-custom rounded p-2 flex flex-col"><span class="text-muted text-xs">Draw</span><span class="font-semibold">${draw}%</span></div>
+                <div class="border border-custom rounded p-2 flex flex-col"><span class="text-muted text-xs">${abbr(team2)}</span><span class="text-brand font-semibold">${t2}%</span></div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-custom text-xs text-brand text-right">Trade on Polymarket →</div>
+            </a>
+          `;
+        }).join('');
+      } catch (e) {
+        container.innerHTML = '<div class="col-span-full text-center text-muted py-12">Could not load matches. Try refreshing.</div>';
+        console.error(e);
+      }
+    }
+    loadMatches();
+  </script>
 
 </body>
 </html>
